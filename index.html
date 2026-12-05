@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raman Deenadhayalan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a personal site, confident and calm, in the design language of a modern AI-skills academy
+   IDEA   a governed data estate lit from below: many scattered sources pulled through Bronze, Silver, Gold into one glowing core
+   PICTURE hero diagram of 15 source systems flowing into one AI-ready core, with floating measured-result chips
+   COLOUR near-black #08090a ground, glass panels, lime-cream glow #f0ffc4, lime action #d9f99d, a deep indigo field #151784
+   TYPE   Fira Sans throughout, 300 for large display, 500-600 for headings
+   LAYOUT laptop: name and intro across the top, diagram full width beneath with chips; phone: name, diagram, buttons */
+:root{color-scheme:dark;--bg:#08090a;--panel:rgba(255,255,255,.045);--edge:rgba(255,255,255,.1);--ink:#f3f4ef;--mute:rgba(243,244,239,.64);--glow:#f0ffc4;--lime:#d9f99d;--indigo:#151784}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Fira Sans",ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;font-weight:400}
+h3{font-size:20px;line-height:1.3}
+p{margin:0}
+.lede{color:var(--mute);font-size:17px;max-width:62ch}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(8,9,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.mark{font-weight:600;font-size:18px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid rgba(255,255,255,.5);text-decoration:none;font-size:15px;font-weight:500;background:transparent;color:var(--ink);transition:background .2s,border-color .2s;cursor:pointer;font-family:inherit}
+.btn:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.btn.go{background:var(--lime);color:#111;border-color:var(--lime)}
+.btn.go:hover{background:#ecffbf}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-top:clamp(40px,6vw,84px);padding-bottom:0;background:radial-gradient(70% 60% at 50% 105%,rgba(240,255,196,.2),rgba(240,255,196,.05) 45%,transparent 75%),linear-gradient(180deg,#08090a 0%,#0b0c14 60%,#0e0f22 100%)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(44px,7.2vw,92px);line-height:1;font-weight:300;letter-spacing:-.035em}
+.role{margin-top:18px;font-size:clamp(18px,2vw,22px);color:var(--ink);font-weight:400}
+.intro p+p{margin-top:14px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.fig{position:relative;height:clamp(320px,40vw,460px);margin-top:clamp(20px,3vw,40px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:500 13px "Fira Sans",sans-serif;fill:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-bottom:clamp(32px,4vw,56px);margin-top:8px}
+.chip{padding:9px 14px;border-radius:10px;background:rgba(16,17,19,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.3;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.chip b{display:block;font-weight:600;color:var(--glow)}
+.chip span{color:var(--mute);font-size:13px}
+.flow{stroke-dasharray:3 9;animation:run 2.4s linear infinite}
+@keyframes run{to{stroke-dashoffset:-48}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}html{scroll-behavior:auto}}
+
+/* employers strip */
+.firms{border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);background:#0a0b0d}
+.firms .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;padding:22px max(5vw,16px);color:rgba(243,244,239,.55);font-size:clamp(15px,1.6vw,19px);font-weight:500}
+
+/* about */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:start}
+.about p{color:var(--mute);font-size:17px}
+.about p+p{margin-top:16px}
+.about strong{color:var(--ink);font-weight:500}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{padding:20px;border-radius:14px;background:var(--panel);border:1px solid var(--edge)}
+.stat b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:300;letter-spacing:-.03em;line-height:1.05;color:var(--glow)}
+.stat span{display:block;margin-top:6px;color:var(--mute);font-size:14px;line-height:1.4}
+
+/* work */
+.work{background:linear-gradient(180deg,#08090a,#0c0d18)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.head .lede{max-width:46ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;padding:26px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--edge);overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.card::after{content:"";position:absolute;inset:auto -30% -60% -30%;height:70%;background:radial-gradient(closest-side,rgba(240,255,196,.12),transparent);pointer-events:none;opacity:0;transition:opacity .3s}
+.card:hover::after{opacity:1}
+.card.big{grid-column:span 2;background:linear-gradient(-60deg,rgba(23,23,27,.6) 6%,var(--indigo) 120%)}
+.card p{color:var(--mute);font-size:15.5px}
+.tag{align-self:flex-start;font-size:13px;color:var(--glow);border:1px solid rgba(240,255,196,.3);border-radius:999px;padding:3px 12px}
+.result{margin-top:auto;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:14.5px;color:var(--ink)}
+
+/* career */
+.scale{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0 20px;font-size:13px;color:var(--mute);margin-bottom:8px}
+.ticks{position:relative;height:18px}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:6px 20px;padding:16px 0;border-top:1px solid rgba(255,255,255,.08);align-items:center}
+.row h3{font-size:17px}
+.row .r{color:var(--mute);font-size:14px;line-height:1.4}
+.track{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.05)}
+.bar{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,rgba(240,255,196,.35),var(--glow))}
+.row .d{grid-column:2;color:var(--mute);font-size:15px}
+.row .when{white-space:nowrap}
+
+/* learning + skills */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.panel{padding:26px;border-radius:16px;background:var(--panel);border:1px solid var(--edge)}
+.panel h3{margin-bottom:14px}
+.panel ul{margin:0;padding:0;list-style:none}
+.panel li{padding:9px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--mute);font-size:15px}
+.panel li:first-child{border-top:0;padding-top:0}
+.panel li b{color:var(--ink);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;white-space:nowrap}
+
+/* contact */
+.contact{position:relative;overflow:hidden;text-align:left;background:radial-gradient(60% 100% at 50% 118%,rgba(240,255,196,.3),rgba(240,255,196,.12) 38%,rgba(240,255,196,.03) 62%,transparent 80%),#08090a}
+.contact h2{font-size:clamp(34px,5vw,60px);max-width:16ch}
+.contact .lede{margin-top:16px}
+.lines{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px;color:var(--mute);font-size:15px}
+.lines b{color:var(--ink);font-weight:500}
+#copied{color:var(--glow);font-size:14px;min-height:1.4em;margin-top:10px}
+footer{border-top:1px solid rgba(255,255,255,.08);color:rgba(243,244,239,.45);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:22px max(5vw,16px)}
+
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid3 .panel:last-child{grid-column:span 2}}
+@media(max-width:760px){.top,.split{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:600px){.cards,.grid3{grid-template-columns:minmax(0,1fr)}.card.big,.grid3 .panel:last-child{grid-column:auto}.chip{white-space:normal;flex:1 1 100%}.scale{display:none}.row{grid-template-columns:minmax(0,1fr)}.row .d{grid-column:1}.figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main"><div class="wrap">
+  <a class="mark" href="#top">Raman Deenadhayalan</a>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#career">Career</a><a href="#learning">Learning</a></div>
+  <a class="btn" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Making financial data ready for AI.</h1>
+      <p class="role">Raman Deenadhayalan · AI Data Enablement, Data Governance and Financial Markets</p>
+    </div>
+    <div class="intro">
+      <p class="lede">Twenty years on investment data across six UK financial firms. I turn AI use cases into data requirements, build the governed foundations they run on, and measure whether they work.</p>
+      <div class="cta"><a class="btn go" href="#work">See the work</a><a class="btn" href="https://github.com/ramandeenadhayalan">GitHub</a></div>
+    </div>
+  </div>
+  <div class="fig" id="estate" role="img" aria-label="Diagram: fifteen scattered source systems flowing through Bronze, Silver and Gold layers into one governed, AI-ready core">
+    <svg id="sv"></svg>
+  </div>
+  <div class="chips">
+    <div class="chip"><b>Over a day → under 10 min</b><span>Processing per cycle</span></div>
+    <div class="chip"><b>15 systems → 1</b><span>Systems accessed per cycle</span></div>
+    <div class="chip"><b>Lineage: none → full</b><span>Unity Catalog, 91,483 positions</span></div>
+  </div>
+</div></header>
+
+<div class="firms" aria-label="Firms worked with"><div class="wrap">
+  <span>Federated Hermes</span><span>Aviva Investors</span><span>Barclays</span><span>Fidelity International</span><span>BlackRock</span><span>Citibank</span><span>Close Brothers</span>
+</div></div>
+
+<section class="band" id="about"><div class="wrap split">
+  <div>
+    <h2>Data and AI, built for the people who use it.</h2>
+    <div class="figs">
+      <div class="stat"><b>20 yrs</b><span>in UK financial services, mostly investment data</span></div>
+      <div class="stat"><b>£46bn</b><span>Real Assets business; led Performance &amp; Reporting, team of seven</span></div>
+      <div class="stat"><b>9</b><span>data domains moved from Reactive to Stable or better</span></div>
+      <div class="stat"><b>~1 day</b><span>a week saved per user by an LLM assistant I took to adoption</span></div>
+    </div>
+  </div>
+  <div class="about">
+    <p>I lead <strong>Strategic Data Engagement</strong> across every data domain in a global asset manager's Data Office. In 2026 that remit put AI at its centre: advising how AI changes data governance and data management, and getting enterprise data ready for AI use.</p>
+    <p>I've mapped a business glossary to the <strong>FIBO ontology</strong> for machine-readable metadata, taken a <strong>retrieval-based LLM assistant</strong> from proof of concept to measured adoption with the Data Science team, and built a <strong>governed Databricks lakehouse</strong> with Unity Catalog lineage.</p>
+    <p>I work across business, data science, architecture and technology teams without line authority, and stay hands-on with SQL and Python. I hold an MSc in Applied Data Analytics (Merit, 2026) and sit on EDM Association working groups for AI controls and FIBO.</p>
+  </div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <div class="head">
+    <h2>Selected work</h2>
+    <p class="lede">Each one started as a business problem and ended with a measured result.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band" id="career"><div class="wrap">
+  <div class="head">
+    <h2>Career, at true time scale</h2>
+    <p class="lede">From regulatory rollouts at Citibank to leading AI data enablement in a global Data Office.</p>
+  </div>
+  <div class="scale"><span></span><div class="ticks" id="ticks"></div></div>
+  <div id="rows"></div>
+</div></section>
+
+<section class="band" id="learning" style="background:#0a0b0d"><div class="wrap">
+  <div class="head"><h2>Learning and community</h2></div>
+  <div class="grid3">
+    <div class="panel"><h3>Education</h3><ul>
+      <li><b>MSc Applied Data Analytics</b>, Merit. BPP University, 2026. Level 7 apprenticeship graded Distinction; research project on the governed Medallion architecture.</li>
+      <li><b>MBA</b>, Bharathidasan University, 2005</li>
+      <li><b>BSc Physics</b>, University of Madras, 2001</li>
+      <li><b>Diploma in IT</b> (GNIIT), 2001</li>
+    </ul></div>
+    <div class="panel"><h3>EDM Association</h3><ul>
+      <li><b>AI, Data &amp; Analytics Controls</b> (ADAC) Working Group</li>
+      <li><b>Artificial Intelligence</b> Forum</li>
+      <li><b>Data Management for Asset Managers</b> Forum (FIBO ontology)</li>
+      <li><b>DCAM</b> Users Group</li>
+    </ul></div>
+    <div class="panel"><h3>Skills and tools</h3><div class="pills" id="pills"></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's get your data ready for AI.</h2>
+  <p class="lede">Open to conversations on AI data enablement, data governance and investment data platforms.</p>
+  <div class="cta"><button class="btn go" id="copy" type="button">Copy email address</button><a class="btn" href="https://github.com/ramandeenadhayalan">github.com/ramandeenadhayalan</a></div>
+  <p id="copied" aria-live="polite"></p>
+  <div class="lines"><span>Email <b>raman.deenadhayalan@gmail.com</b></span><span>Based in <b>London</b></span></div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Raman Deenadhayalan</span><span>AI Data Enablement · Data Governance · Financial Markets</span></div></footer>
+
+<script>
+{
+const work=[
+  {big:1,tag:'Databricks · Unity Catalog',t:'A governed data foundation for analytics and AI',p:'Designed and built a Medallion lakehouse on 91,483 production position records, with validation at every layer and lineage where none existed. Validated by business users.',r:'Processing cut from over a business day to under ten minutes; 15 systems to 1; 20+ manual reconciliation steps removed.'},
+  {tag:'LLM · Retrieval',t:'An LLM assistant, from proof of concept to adoption',p:'Found the use case in a manual Infrastructure Equity workflow, wrote the business case, and led requirements, acceptance and launch with Data Science. Expected-answer test sets caught a mismatched retrieval module, which was replaced.',r:'About one day a week saved across 5 to 10 users; approach reused by Compliance.'},
+  {tag:'Ontology · FIBO',t:'AI-ready metadata through ontology mapping',p:'Mapped the business glossary to the Financial Industry Business Ontology using Claude: full fit, partial fit, and gaps that need new concepts such as unfunded commitments.',r:'One machine-readable set of definitions for reporting, analytics and AI.'},
+  {tag:'Data governance',t:'Enterprise data capabilities across nine domains',p:'Governance lead across public markets, private markets and support functions, working with every Data Owner and steward on controls, critical data elements, quality and lineage.',r:'Every domain moved from Reactive to Stable or better on a DAMA-based assessment in two years.'},
+  {tag:'Metadata platforms',t:'Choosing the catalogue',p:'Selected Informatica Axon at Aviva Investors. At Federated Hermes, assessed replacements for the on-prem Informatica suite, including Collibra and Ataccama, with Unity Catalog connection as a core criterion.',r:'A platform decision grounded in the target architecture.'},
+  {tag:'Controls',t:'Governance designed into delivery',p:'Redesigned client billing feeds and exceptions after an external audit finding, with Internal Audit. Created the firm\'s first data gating standard for a trade order management go-live.',r:'Gating standard reused on two further programmes; no data issues in three months after launch.'},
+  {big:1,tag:'Private markets',t:'Roadmap sequencing across five businesses',p:'As business product owner for a private markets deal-pipeline platform at Aviva Investors, led the vendor, technology and business working group to a phased rollout by business readiness.',r:'Timeline protected; change requests kept within contract and budget.'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('cards').innerHTML=work.map(w=>`<article class="card${w.big?' big':''}"><span class="tag">${esc(w.tag)}</span><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><div class="result">${esc(w.r)}</div></article>`).join('');
+
+const jobs=[
+  {f:'Federated Hermes',r:'Associate Director, Global Data Office: Strategic Data Engagement',s:2023.6,e:2026.95,w:'Aug 2023 – now',d:'AI impact on governance, demand intake, middle office consolidation data lead, cloud ERP move.'},
+  {f:'Aviva Investors',r:'Head of Performance & Reporting / Senior BA, Real Assets',s:2019.85,e:2023.55,w:'Nov 2019 – Jul 2023',d:'Led a team of seven; Private Markets data models and lineage; data dictionary 45 days early (Summer Team Award).'},
+  {f:'Barclays',r:'Senior Business Analyst, Wealth & Asset Management',s:2016.45,e:2018.3,s2:2019.0,e2:2019.55,w:'2016 – 2018, 2019',d:'MiFID II and MiFIR rule book; Avaloq and FNZ migrations with SQL and XML.'},
+  {f:'Close Brothers',r:'Senior Business Analyst',s:2018.35,e:2018.95,w:'May – Dec 2018',d:'Data migration strategy for Irish consumer credit reporting.'},
+  {f:'Fidelity International',r:'Senior BA / Project Manager',s:2014,e:2016.2,w:'Jan 2014 – Mar 2016',d:'Product, fund and market reference data; EMIR reporting.'},
+  {f:'BlackRock',r:'Business Analyst & Project Coordinator',s:2011,e:2014,w:'Jan 2011 – Jan 2014',d:'EMEA client data interfaces; migration into Aladdin.'},
+  {f:'Citibank',r:'Business Analyst',s:2006.5,e:2011,w:'Jul 2006 – Jan 2011',d:'Europe-wide regulatory rollout; QA template cut workload 15%.'}
+];
+const A=2006,B=2027,pc=y=>((y-A)/(B-A)*100).toFixed(2)+'%',wd=(a,b)=>((b-a)/(B-A)*100).toFixed(2)+'%';
+document.getElementById('ticks').innerHTML=[2006,2010,2014,2018,2022,2026].map(y=>`<span style="left:${pc(y)}">${y}</span>`).join('');
+document.getElementById('rows').innerHTML=jobs.map(j=>`<div class="row"><div><h3>${esc(j.f)}</h3><div class="r">${esc(j.r)}</div></div><div><div class="track"><div class="bar" style="left:${pc(j.s)};width:${wd(j.s,j.e)}"></div>${j.s2?`<div class="bar" style="left:${pc(j.s2)};width:${wd(j.s2,j.e2)}"></div>`:''}</div></div><div class="d"><span class="when">${esc(j.w)}</span> · ${esc(j.d)}</div></div>`).join('');
+
+const skills=['LLM assistants with retrieval','Evaluation test sets','FIBO ontology mapping','Business glossaries','Databricks','Unity Catalog','Medallion lakehouse','SQL','Python','Power BI','Markit EDM','Informatica Axon / IDQ / EDC','Azure DevOps','JIRA','Claude and the Anthropic API','DAMA / DCAM','Positions and books of record','Reference and market data','Performance and regulatory reporting'];
+document.getElementById('pills').innerHTML=skills.map(s=>`<span>${esc(s)}</span>`).join('');
+
+const s=document.getElementById('sv');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const narrow=W<560,n=15;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  const cx=W*(narrow?.8:.78),cy=H*.52,x0=W*.04;
+  const layers=[{x:W*(narrow?.34:.4),l:'Bronze',c:'#c58b5a'},{x:W*(narrow?.5:.53),l:'Silver',c:'#c9ccd6'},{x:W*(narrow?.65:.65),l:'Gold',c:'#e9cf7a'}];
+  let o=`<defs><radialGradient id="core"><stop offset="0" stop-color="#f0ffc4"/><stop offset=".35" stop-color="#f0ffc4" stop-opacity=".85"/><stop offset=".7" stop-color="#f0ffc4" stop-opacity=".22"/><stop offset="1" stop-color="#f0ffc4" stop-opacity="0"/></radialGradient><linearGradient id="ln" x1="0" x2="1"><stop offset="0" stop-color="#f0ffc4" stop-opacity=".08"/><stop offset="1" stop-color="#f0ffc4" stop-opacity=".7"/></linearGradient></defs>`;
+  const src=[];for(let i=0;i<n;i++){const y=H*.14+(H*.8)*(i/(n-1))+(rnd()-.5)*H*.04;src.push({x:x0+rnd()*W*.12,y});}
+  src.forEach((p,i)=>{const mx=layers[0].x,my=cy+(p.y-cy)*.35;
+    o+=`<path d="M${p.x} ${p.y} C ${(p.x+mx)/2} ${p.y}, ${(p.x+mx)/2} ${my}, ${mx} ${my}" fill="none" stroke="url(#ln)" stroke-width="1.2"/>`;
+    if(i%3===0)o+=`<path class="flow" d="M${p.x} ${p.y} C ${(p.x+mx)/2} ${p.y}, ${(p.x+mx)/2} ${my}, ${mx} ${my}" fill="none" stroke="#f0ffc4" stroke-width="1.6" stroke-opacity=".8"/>`;
+    o+=`<rect x="${p.x-7}" y="${p.y-7}" width="14" height="14" rx="3" fill="#16171a" stroke="rgba(255,255,255,.35)"/>`;});
+  const bh=H*.42;
+  layers.forEach((L,i)=>{const h=bh*(1-i*.16),w=narrow?10:16;
+    o+=`<rect x="${L.x-w/2}" y="${cy-h/2}" width="${w}" height="${h}" rx="${w/2}" fill="${L.c}" fill-opacity=".9"/><rect x="${L.x-w/2}" y="${cy-h/2}" width="${w/2.5}" height="${h}" rx="${w/5}" fill="#fff" fill-opacity=".25"/>`;
+    if(!narrow||i!==1)o+=`<text x="${L.x}" y="${cy+h/2+22}" text-anchor="middle">${L.l}</text>`;
+    const nx=i<2?layers[i+1].x:cx;o+=`<line class="flow" x1="${L.x+w/2+2}" y1="${cy}" x2="${nx-(i<2?10:Math.min(W,H)*.08)}" y2="${cy}" stroke="#f0ffc4" stroke-width="2" stroke-opacity=".75"/>`;});
+  const r=Math.min(W*.2,H*.42);
+  o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#core)"/><circle cx="${cx}" cy="${cy}" r="${r*.2}" fill="#f8ffe6"/><circle cx="${cx}" cy="${cy}" r="${r*.42}" fill="none" stroke="#f0ffc4" stroke-opacity=".5"/>`;
+  o+=`<text x="${cx}" y="${cy-r*.42-16}" text-anchor="${narrow?'end':'middle'}" style="fill:#f3f4ef">One governed, AI-ready source</text>`;
+  if(!narrow)o+=`<text x="${x0}" y="${H*.03}" dominant-baseline="hanging">15 source systems</text>`;
+  s.innerHTML=o;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const btn=document.getElementById('copy'),msg=document.getElementById('copied');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('raman.deenadhayalan@gmail.com');msg.textContent='Email address copied.'}catch(e){msg.textContent='Copy blocked here: the address is shown below.'}});
+}
+</script>
+</body>
+</html>
