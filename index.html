@@ -10,7 +10,7 @@
 <style>
 /* VOICE  occasion: a personal site, confident and calm, in the design language of a modern AI-skills academy
    IDEA   a governed data estate lit from below: many scattered sources pulled through Bronze, Silver, Gold into one glowing core
-   PICTURE hero diagram of 15 source systems flowing into one AI-ready core, with floating measured-result chips
+   PICTURE hero architecture: four named upstream sources, Bronze/Silver/Gold on Databricks under Unity Catalog, one AI-ready core feeding four consumers
    COLOUR near-black #08090a ground, glass panels, lime-cream glow #f0ffc4, lime action #d9f99d, a deep indigo field #151784
    TYPE   Fira Sans throughout, 300 for large display, 500-600 for headings
    LAYOUT laptop: name and intro across the top, diagram full width beneath with chips; phone: name, diagram, buttons */
@@ -48,9 +48,32 @@ nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px m
 .role{margin-top:18px;font-size:clamp(18px,2vw,22px);color:var(--ink);font-weight:400}
 .intro p+p{margin-top:14px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.fig{position:relative;height:clamp(320px,40vw,460px);margin-top:clamp(20px,3vw,40px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.fig text{font:500 13px "Fira Sans",sans-serif;fill:var(--mute)}
+.map{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,48px);padding-block:8px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
+.ct{margin:0 0 2px;font-size:13px;font-weight:500;color:var(--mute)}
+.note{margin:0 0 6px;padding:8px 12px;border-radius:8px;border:1px dashed rgba(255,170,120,.45);color:#ffc9a8;font-size:13px;line-height:1.4;background:rgba(182,61,24,.12)}
+.node{padding:11px 14px;border-radius:10px;background:rgba(16,17,19,.85);border:1px solid rgba(255,255,255,.14)}
+.node b{display:block;font-size:15px;font-weight:600}
+.node span{display:block;font-size:13px;color:var(--mute);line-height:1.35}
+.dip{padding:18px;border-radius:16px;border:1px solid rgba(240,255,196,.22);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(21,23,132,.18))}
+.dip .ct{color:var(--glow)}
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,34px);margin:6px 0 14px}
+.layer{display:flex;flex-direction:column;gap:6px}
+.layer i{display:block;height:clamp(84px,9vw,124px);width:18px;border-radius:9px;background:linear-gradient(90deg,rgba(255,255,255,.35) 0 30%,transparent 30%),var(--c);box-shadow:0 0 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.layer b{font-size:15px;font-weight:600}
+.layer span{font-size:13px;color:var(--mute);line-height:1.35}
+.uc{padding:10px 14px;border-radius:10px;background:rgba(240,255,196,.08);border:1px solid rgba(240,255,196,.25)}
+.uc b{display:block;font-size:14px;font-weight:600;color:var(--glow)}
+.uc span{display:block;font-size:13px;color:var(--mute)}
+.core{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.orb{width:clamp(96px,10vw,132px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fbffef 0 18%,rgba(240,255,196,.85) 30%,rgba(240,255,196,.25) 58%,transparent 72%);margin-bottom:4px}
+.core b{font-size:16px;font-weight:600}
+.core span{font-size:13px;color:var(--mute)}
+.cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.cons span{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);font-size:13px;text-align:center;line-height:1.3}
+@media(max-width:900px){.map{grid-template-columns:minmax(0,1fr);gap:40px}.map>svg{display:none}.col+.col::before{content:"";position:absolute;left:50%;top:-30px;width:2px;height:20px;background:linear-gradient(var(--glow),transparent);opacity:.7}.srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.srcs .note,.srcs .ct{grid-column:1/-1}}
+@media(max-width:520px){.srcs{grid-template-columns:minmax(0,1fr)}.layers{gap:12px}.dip{padding:14px}}
 .chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-bottom:clamp(32px,4vw,56px);margin-top:8px}
 .chip{padding:9px 14px;border-radius:10px;background:rgba(16,17,19,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;line-height:1.3;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .chip b{display:block;font-weight:600;color:var(--glow)}
@@ -157,9 +180,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="cta"><a class="btn go" href="#work">See the work</a><a class="btn" href="https://www.linkedin.com/in/raman-deenadhayalan/" data-goatcounter-click="linkedin-hero" data-goatcounter-title="LinkedIn (top of page)">LinkedIn</a><a class="btn" href="https://github.com/ramandeenadhayalan" data-goatcounter-click="github-hero" data-goatcounter-title="GitHub (top of page)">GitHub</a></div>
     </div>
   </div>
-  <div class="fig" id="estate" role="img" aria-label="Diagram: fifteen scattered source systems flowing through Bronze, Silver and Gold layers into one governed, AI-ready core">
-    <svg id="sv"></svg>
-  </div>
+  <figure class="map" id="estate" aria-label="Architecture: four upstream sources flow through Bronze, Silver and Gold layers on Databricks, governed by Unity Catalog, into one AI-ready source that feeds four consumers" style="margin-inline:0;margin-bottom:0">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="col srcs">
+      <p class="note">Replacing manual UK ↔ US file transfers and legacy Informatica Axon, IDQ and EDC</p>
+      <p class="ct">Upstream sources</p>
+      <div class="node src"><b>Middle office data provider</b><span>IBOR data · 91,483 records</span></div>
+      <div class="node src"><b>Bloomberg</b><span>Market data</span></div>
+      <div class="node src"><b>Eagle PACE</b><span>US IBOR data</span></div>
+      <div class="node src"><b>Markit EDM and Salesforce</b><span>Master data</span></div>
+    </div>
+    <div class="col dip" id="dip">
+      <p class="ct">Databricks DIP · Global Enterprise Data Platform</p>
+      <div class="layers">
+        <div class="layer" style="--c:#c58b5a"><i></i><b>Bronze</b><span>Raw ingestion and audit trail</span></div>
+        <div class="layer" style="--c:#c9ccd6"><i></i><b>Silver</b><span>Refined, cleaned and enriched</span></div>
+        <div class="layer" style="--c:#e9cf7a"><i></i><b>Gold</b><span>Semantic layer, business-ready</span></div>
+      </div>
+      <div class="uc"><b>Unity Catalog governance</b><span>Lineage · Data quality · RBAC security · UK and US data owners</span></div>
+    </div>
+    <div class="col out">
+      <div class="core"><div class="orb" id="orb"></div><b>One governed, AI-ready source</b><span>Models, feature store and LLM retrieval</span></div>
+      <div class="cons"><span>Performance analytics</span><span>Client reporting</span><span>Regulatory reporting (MiFID II, EMIR)</span><span>Enterprise dashboards</span></div>
+    </div>
+  </figure>
   <div class="chips">
     <div class="chip"><b>Over a day → under 10 min</b><span>Processing per cycle</span></div>
     <div class="chip"><b>15 systems → 1</b><span>Systems accessed per cycle</span></div>
@@ -281,9 +325,25 @@ document.getElementById('rows').innerHTML=jobs.map(j=>`<div class="row"><div><h3
 const skills=['LLM assistants with retrieval','Evaluation test sets','FIBO ontology mapping','Business glossaries','Databricks','Unity Catalog','Medallion lakehouse','SQL','Python','Power BI','Markit EDM','Informatica Axon / IDQ / EDC','Azure DevOps','JIRA','Claude and the Anthropic API','DAMA / DCAM','Positions and books of record','Reference and market data','Performance and regulatory reporting'];
 document.getElementById('pills').innerHTML=skills.map(s=>`<span>${esc(s)}</span>`).join('');
 
+const map=document.getElementById('estate'),wires=document.getElementById('wires');
+const wire=()=>{
+  if(getComputedStyle(wires).display==='none')return;
+  const M=map.getBoundingClientRect(),R=el=>{const r=el.getBoundingClientRect();return{l:r.left-M.left,r:r.right-M.left,t:r.top-M.top,b:r.bottom-M.top,y:(r.top+r.bottom)/2-M.top}};
+  const curve=(x1,y1,x2,y2)=>{const mx=(x1+x2)/2;return `M${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`};
+  const line=(d,i)=>`<path d="${d}" fill="none" stroke="rgba(240,255,196,.28)" stroke-width="1.4"/><path class="flow" d="${d}" fill="none" stroke="#f0ffc4" stroke-width="1.8" stroke-opacity="${i%2?.55:.85}"/>`;
+  const dip=R(document.getElementById('dip')),bars=[...map.querySelectorAll('.layer i')].map(R),orb=R(document.getElementById('orb'));
+  let o='';
+  [...map.querySelectorAll('.src')].forEach((n,i,a)=>{const s=R(n),ty=bars[0].y+(i-(a.length-1)/2)*14;o+=line(curve(s.r+2,s.y,dip.l-2,ty),i)+`<circle cx="${dip.l-2}" cy="${ty}" r="2.5" fill="#f0ffc4"/>`;});
+  for(let i=0;i<bars.length-1;i++)o+=line(`M${bars[i].r+8} ${bars[i].y} L ${bars[i+1].l-8} ${bars[i+1].y}`,0);
+  o+=line(curve(bars[2].r+8,bars[2].y,orb.l+(orb.r-orb.l)*.18,orb.y),0);
+  wires.innerHTML=o;
+};
+const ro=new ResizeObserver(wire);ro.observe(map);
+document.fonts&&document.fonts.ready.then(wire);
+
 const s=document.getElementById('sv');
 const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  if(!s)return;const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
   const narrow=W<560,n=15;let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
   const cx=W*(narrow?.8:.78),cy=H*.52,x0=W*.04;
   const layers=[{x:W*(narrow?.34:.4),l:'Bronze',c:'#c58b5a'},{x:W*(narrow?.5:.53),l:'Silver',c:'#c9ccd6'},{x:W*(narrow?.65:.65),l:'Gold',c:'#e9cf7a'}];
@@ -304,7 +364,6 @@ const draw=()=>{
   if(!narrow)o+=`<text x="${x0}" y="${H*.03}" dominant-baseline="hanging">15 source systems</text>`;
   s.innerHTML=o;
 };
-const ro=new ResizeObserver(draw);ro.observe(s);
 
 const btn=document.getElementById('copy'),msg=document.getElementById('copied');
 btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('raman.deenadhayalan@gmail.com');msg.textContent='Email address copied.'}catch(e){msg.textContent='Copy blocked here: the address is shown below.'}});
