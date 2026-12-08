@@ -44,10 +44,17 @@ nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px m
 /* hero */
 .hero{position:relative;overflow:hidden;padding-top:clamp(32px,4.5vw,64px);padding-bottom:0;background:radial-gradient(70% 60% at 50% 105%,rgba(240,255,196,.2),rgba(240,255,196,.05) 45%,transparent 75%),linear-gradient(180deg,#08090a 0%,#0b0c14 60%,#0e0f22 100%)}
 .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,5.8vw,74px);line-height:1;font-weight:300;letter-spacing:-.035em}
-.role{margin-top:20px;color:var(--ink)}
-.role b{display:block;font-size:clamp(21px,2.2vw,27px);font-weight:500;line-height:1.25}
-.role span{display:block;margin-top:6px;color:var(--mute);font-size:clamp(16px,1.45vw,18px)}
+.hero h1{font-size:clamp(38px,5.2vw,66px);line-height:1.06;font-weight:300;letter-spacing:-.035em}
+.hero h1 span{display:block}
+.hero h1 i{font-style:normal;color:var(--lime);margin-right:.28em;font-weight:300}
+.for{margin-top:18px;font-size:clamp(20px,2.3vw,28px);font-weight:400;color:var(--glow);letter-spacing:-.01em}
+.role{color:var(--ink)}
+.role b{display:block;font-size:clamp(20px,2vw,25px);font-weight:500;line-height:1.25}
+.role span{display:block;margin-top:4px;color:var(--mute);font-size:clamp(15px,1.35vw,17px)}
+.role+.lede{margin-top:12px}
+.advnote{font-size:15px;color:var(--mute)}
+.advnote a{color:var(--lime);border-bottom:1px solid rgba(217,249,157,.4)}
+.intro .cta+.advnote{margin-top:16px}
 .intro .lede{font-size:clamp(17px,1.55vw,20px);line-height:1.6;color:rgba(243,244,239,.82);max-width:none}
 .intro p+p{margin-top:14px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
@@ -224,12 +231,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <header class="hero band" id="top"><div class="wrap">
   <div class="top">
     <div>
-      <h1>Business analysis and delivery for asset management.</h1>
-      <p class="role"><b>Business Analysis and Delivery Lead</b><span>Asset management · Financial markets · Data governance and AI</span></p>
+      <h1 aria-label="Business data analysis, delivery, governance and AI"><span>Business data analysis</span><span><i aria-hidden="true">→</i>Delivery</span><span><i aria-hidden="true">→</i>Governance and AI</span></h1>
+      <p class="for">for investment management.</p>
     </div>
     <div class="intro">
+      <p class="role"><b>Business Analysis and Delivery Lead</b><span>Buy-side · Front-to-back change · Investment data</span></p>
       <p class="lede">Twenty years in UK financial services, over 15 of them on buy-side investment change. I take work from analysis through implementation, go-live and support, and build the governed data foundations that analytics and AI depend on.</p>
       <div class="cta"><a class="btn go" href="#work">See the work</a><a class="btn" href="https://www.linkedin.com/in/raman-deenadhayalan/" data-goatcounter-click="linkedin-hero" data-goatcounter-title="LinkedIn (top of page)">LinkedIn</a><a class="btn" href="https://github.com/ramandeenadhayalan" data-goatcounter-click="github-hero" data-goatcounter-title="GitHub (top of page)">GitHub</a></div>
+      <p class="advnote">Also available for part-time advisory. <a href="advisory.html" data-goatcounter-click="advisory-hero" data-goatcounter-title="Advisory (top of page)">Advisory services →</a></p>
     </div>
   </div>
   <div class="arch" id="arch" data-view="asis">
@@ -267,7 +276,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="cons"><span>Performance analytics</span><span>Client reporting</span><span>Regulatory reporting (MiFID II, EMIR)</span><span>ML and AI layer</span></div>
     </div>
   </figure>
-  <figure class="asis" id="asis" aria-label="Current state: a middle office data provider feeds separate US and UK data estates; a single legacy Informatica governance instance sits between them, and manual SFTP file transfers are the only bridge" style="margin-inline:0;margin-bottom:0">
+  <figure class="asis" id="asis" aria-label="Current state: a middle office data provider feeds separate US and UK data estates; a single legacy Informatica governance instance sits between them, and SFTP / ad hoc file transfers are the only bridge" style="margin-inline:0;margin-bottom:0">
     <svg id="wires2" aria-hidden="true"></svg>
     <div class="est us">
       <h3>US data estate</h3>
@@ -290,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
       <div class="node"><b>UK upstream sources</b><span>EDM, Salesforce, Azure</span></div>
     </div>
     <div class="prov" id="prov"><b>Middle office data provider</b><span>External IBOR data feed into both estates</span></div>
-    <div class="bridge"><b>⇄ Manual SFTP: manual file transfers are the only bridge between the estates today</b><span>About 2 FTE and £18k a month of manual consolidation</span><span>20+ manual reconciliation steps per cycle</span><span>No end-to-end lineage</span></div>
+    <div class="bridge"><b>⇄ Secure file transfer protocol (SFTP) / ad hoc file transfers are the only bridge between the estates today</b><span>About 2 FTE and £18k a month of manual consolidation</span><span>20+ manual reconciliation steps per cycle</span><span>No end-to-end lineage</span></div>
   </figure>
   </div>
   <div class="kpis">
