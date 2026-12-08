@@ -58,6 +58,14 @@ nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px m
 .intro .lede{font-size:clamp(17px,1.55vw,20px);line-height:1.6;color:rgba(243,244,239,.82);max-width:none}
 .intro p+p{margin-top:14px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+/* hero stacked top to bottom, centred */
+.hero .top{display:block;text-align:center;max-width:860px;margin-inline:auto}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.04}
+.hero h1 .h2l{margin-top:.12em;font-size:.62em;color:rgba(243,244,239,.78);letter-spacing:-.025em}
+.hero .for{margin-top:16px}
+.hero .intro{margin:clamp(28px,3.5vw,44px) auto 0;max-width:720px;padding-top:clamp(24px,3vw,36px);border-top:1px solid rgba(255,255,255,.1)}
+.hero .cta{justify-content:center}
+.eyebrow{margin-bottom:clamp(14px,1.6vw,20px);font-size:clamp(12px,1.1vw,14px);font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
 .map{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.55fr) minmax(0,1fr);gap:clamp(40px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,48px);padding-block:8px}
 .map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .col{position:relative;z-index:1;display:flex;flex-direction:column;gap:10px}
@@ -82,10 +90,11 @@ nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px m
 .core span{font-size:13px;color:var(--mute)}
 .cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .cons span{padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);font-size:13px;text-align:center;line-height:1.3}
-.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap;margin-top:clamp(28px,3.5vw,44px)}
-.dhead>div{flex:1 1 520px}
+.dhead{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-top:clamp(28px,3.5vw,44px)}
+.dhead>div:first-child{width:100%}
+.dhead>.toggle{width:auto;align-self:flex-start}
 .dhead h2{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:500}
-.dhead p{color:var(--mute);max-width:66ch;margin-top:8px;font-size:15.5px}
+.dhead p{color:var(--mute);max-width:none;margin-top:8px;font-size:15.5px}
 .toggle{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid var(--edge)}
 .toggle button{min-height:40px;padding:0 16px;border-radius:20px;border:0;background:transparent;color:var(--mute);font:500 14px "Fira Sans",sans-serif;cursor:pointer}
 .toggle button:hover{color:var(--ink)}
@@ -231,11 +240,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <header class="hero band" id="top"><div class="wrap">
   <div class="top">
     <div>
-      <h1 aria-label="Business data analysis, delivery, governance and AI"><span>Business data analysis</span><span><i aria-hidden="true">→</i>Delivery</span><span><i aria-hidden="true">→</i>Governance and AI</span></h1>
+      <p class="eyebrow">Business Analysis and Delivery Lead</p>
+      <h1><span>Business data analysis</span><span class="h2l">Delivery, governance and AI</span></h1>
       <p class="for">for investment management.</p>
     </div>
     <div class="intro">
-      <p class="role"><b>Business Analysis and Delivery Lead</b><span>Buy-side · Front-to-back change · Investment data</span></p>
       <p class="lede">Twenty years in UK financial services, over 15 of them on buy-side investment change. I take work from analysis through implementation, go-live and support, and build the governed data foundations that analytics and AI depend on.</p>
       <div class="cta"><a class="btn go" href="#work">See the work</a><a class="btn" href="https://www.linkedin.com/in/raman-deenadhayalan/" data-goatcounter-click="linkedin-hero" data-goatcounter-title="LinkedIn (top of page)">LinkedIn</a><a class="btn" href="https://github.com/ramandeenadhayalan" data-goatcounter-click="github-hero" data-goatcounter-title="GitHub (top of page)">GitHub</a></div>
       <p class="advnote">Also available for part-time advisory. <a href="advisory.html" data-goatcounter-click="advisory-hero" data-goatcounter-title="Advisory (top of page)">Advisory services →</a></p>
