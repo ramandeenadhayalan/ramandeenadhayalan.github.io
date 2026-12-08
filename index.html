@@ -167,6 +167,12 @@ nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px m
 .grp{margin:0 0 16px;font-size:clamp(20px,2vw,24px);font-weight:500;color:var(--glow)}
 #cards+.grp{margin-top:clamp(32px,4vw,48px)}
 
+.adv{background:linear-gradient(-60deg,rgba(23,23,27,.6) 6%,var(--indigo) 140%)}
+.advt{display:flex;justify-content:space-between;align-items:center;gap:20px 48px;flex-wrap:wrap}
+.advt>div:first-child{flex:1 1 560px}
+.advt .lede{margin-top:12px}
+.card{scroll-margin-top:84px}
+
 /* career */
 .scale{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:0 20px;font-size:13px;color:var(--mute);margin-bottom:8px}
 .ticks{position:relative;height:18px}
@@ -210,7 +216,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <nav aria-label="Main"><div class="wrap">
   <a class="mark" href="#top">Raman Deenadhayalan</a>
-  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#code">Code</a><a href="#career">Career</a><a href="#learning">Learning</a></div>
+  <div class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#code">Code</a><a href="#advisory">Advisory</a><a href="#career">Career</a><a href="#learning">Learning</a></div>
   <a class="btn" href="https://www.linkedin.com/in/raman-deenadhayalan/" data-goatcounter-click="linkedin-nav" data-goatcounter-title="LinkedIn (menu)">LinkedIn</a>
   <a class="btn go" href="#contact">Get in touch</a>
 </div></nav>
@@ -337,6 +343,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
   <div class="cta"><a class="btn" href="https://github.com/ramandeenadhayalan?tab=repositories">All repositories on GitHub</a></div>
 </div></section>
 
+<section class="band adv" id="advisory"><div class="wrap advt">
+  <div>
+    <h2>Independent advisory</h2>
+    <p class="lede">Alongside permanent and contract roles, I take on part-time advisory work for asset managers, consultancies, investors and data vendors: delivery assurance, operating model change, data governance and AI readiness, and platform selection.</p>
+  </div>
+  <div class="cta"><a class="btn go" href="advisory.html" data-goatcounter-click="advisory-teaser" data-goatcounter-title="Advisory (home teaser)">See advisory services</a></div>
+</div></section>
+
 <section class="band" id="career"><div class="wrap">
   <div class="head">
     <h2>Career, at true time scale</h2>
@@ -367,7 +381,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 
 <section class="band contact" id="contact"><div class="wrap">
   <h2>Let's talk about your next delivery.</h2>
-  <p class="lede">Open to business analysis and delivery lead roles, contract or permanent, across asset management and financial markets.</p>
+  <p class="lede">Open to business analysis and delivery lead roles, contract or permanent, and part-time advisory work across asset management and financial markets.</p>
   <div class="cta"><a class="btn go" href="https://www.linkedin.com/in/raman-deenadhayalan/" data-goatcounter-click="linkedin-contact" data-goatcounter-title="LinkedIn (contact)">Connect on LinkedIn</a><button class="btn" id="copy" type="button" data-goatcounter-click="copy-email" data-goatcounter-title="Copy email">Copy email address</button><a class="btn" href="https://github.com/ramandeenadhayalan" data-goatcounter-click="github-contact" data-goatcounter-title="GitHub (contact)">GitHub</a></div>
   <p id="copied" aria-live="polite"></p>
   <div class="lines"><span>Email <b>raman.deenadhayalan@gmail.com</b></span><span>LinkedIn <b>linkedin.com/in/raman-deenadhayalan</b></span><span>Based in <b>London</b></span></div>
@@ -378,20 +392,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
 <script>
 {
 const delivery=[
-  {big:1,tag:'Front to back · Order management',t:'Front-to-back order management implementation',p:'Data and analytics lead across all six workstreams of the move from ThinkFolio to Charles River for equity and Bloomberg for fixed income and derivatives, with a new front-to-back operating model. Aligned BAs and delivery leads outside my reporting line to shared targets in Kanban sprints, and mapped front-to-back data flows, dictionaries and lineage.',r:'No issues raised in the three months after go-live.'},
-  {tag:'Release readiness',t:'Go-live gating and testing',p:'Created the firm\'s first data gating standard for the design and go-live stages. Validated the third-party SIT and UAT team\'s plans and scenarios against it, tracked QA progress, and defined the data exception scenarios for UAT with the test lead.',r:'Standard reused on two further programmes.'},
-  {tag:'Steering committee',t:'An escalation that removed a build',p:'Represented the Global Data Office at the monthly programme steering committee with the CIO. When an early requirement looked set to need about two months of full-time development, came back with options worked through with business and technology.',r:'Agreed solution removed the build, avoiding c. £50–60k.'},
-  {tag:'Middle office · IBOR / ABOR',t:'Global middle office programme',p:'Orchestrating the key components of a programme bringing UK (outsourced administrator) and US (in-house) IBOR / ABOR operations onto one platform and operating model with a third-party provider. Mapped the as-is models and captured the target operating model requirements.',r:'Produced the end-to-end process flow for the ABOR / fund administration team.'},
-  {tag:'Private markets · Vendor delivery',t:'Private markets digital transformation',p:'Delivery lead and business product owner at Aviva Investors, managing external providers and consultants. Led the DealCloud working group across five business units to a phased rollout by readiness: the three debt businesses first, the two equity businesses in phase 2.',r:'Timeline protected; change requests kept within contract and budget.'}
+  {id:'oms',big:1,tag:'Front to back · Order management',t:'Front-to-back order management implementation',p:'Data and analytics lead across all six workstreams of the move from ThinkFolio to Charles River for equity and Bloomberg for fixed income and derivatives, with a new front-to-back operating model. Aligned BAs and delivery leads outside my reporting line to shared targets in Kanban sprints, and mapped front-to-back data flows, dictionaries and lineage.',r:'No issues raised in the three months after go-live.'},
+  {id:'gating',tag:'Release readiness',t:'Go-live gating and testing',p:'Created the firm\'s first data gating standard for the design and go-live stages. Validated the third-party SIT and UAT team\'s plans and scenarios against it, tracked QA progress, and defined the data exception scenarios for UAT with the test lead.',r:'Standard reused on two further programmes.'},
+  {id:'steering',tag:'Steering committee',t:'An escalation that removed a build',p:'Represented the Global Data Office at the monthly programme steering committee with the CIO. When an early requirement looked set to need about two months of full-time development, came back with options worked through with business and technology.',r:'Agreed solution removed the build, avoiding c. £50–60k.'},
+  {id:'middle-office',tag:'Middle office · IBOR / ABOR',t:'Global middle office programme',p:'Orchestrating the key components of a programme bringing UK (outsourced administrator) and US (in-house) IBOR / ABOR operations onto one platform and operating model with a third-party provider. Mapped the as-is models and captured the target operating model requirements.',r:'Produced the end-to-end process flow for the ABOR / fund administration team.'},
+  {id:'private-markets',tag:'Private markets · Vendor delivery',t:'Private markets digital transformation',p:'Delivery lead and business product owner at Aviva Investors, managing external providers and consultants. Led the DealCloud working group across five business units to a phased rollout by readiness: the three debt businesses first, the two equity businesses in phase 2.',r:'Timeline protected; change requests kept within contract and budget.'}
 ];
 const work=[
-  {big:1,tag:'Databricks · Unity Catalog',t:'A governed data foundation for analytics and AI',p:'Designed and built a Medallion lakehouse on a full production positions dataset, with validation at every layer and lineage where none existed. Validated by business users.',r:'Processing cut from over a business day to under ten minutes; 15 systems to 1; 20+ manual reconciliation steps removed.'},
-  {tag:'LLM · Retrieval',t:'An LLM assistant, from proof of concept to adoption',p:'Found the use case in a manual Infrastructure Equity workflow, wrote the business case, and led requirements, acceptance and launch with Data Science. Expected-answer test sets caught a mismatched retrieval module, which was replaced.',r:'About one day a week saved across 5 to 10 users; approach reused by Compliance.'},
-  {tag:'Ontology · FIBO',t:'AI-ready metadata through ontology mapping',p:'Mapped the business glossary to the Financial Industry Business Ontology using Claude: full fit, partial fit, and gaps that need new concepts such as unfunded commitments.',r:'One machine-readable set of definitions for reporting, analytics and AI.'},
-  {big:1,tag:'Data governance',t:'Enterprise data capabilities across nine domains',p:'Data lead for nine domains across public markets, private markets and support functions, working with every Data Owner and steward on controls, critical data elements, quality and lineage. Assessed replacements for the on-prem Informatica suite, including Collibra and Ataccama.',r:'Every domain moved from Reactive to Stable or better on a DAMA-based assessment in two years.'}
+  {id:'platform',big:1,tag:'Databricks · Unity Catalog',t:'A governed data foundation for analytics and AI',p:'Designed and built a Medallion lakehouse on a full production positions dataset, with validation at every layer and lineage where none existed. Validated by business users.',r:'Processing cut from over a business day to under ten minutes; 15 systems to 1; 20+ manual reconciliation steps removed.'},
+  {id:'llm',tag:'LLM · Retrieval',t:'An LLM assistant, from proof of concept to adoption',p:'Found the use case in a manual Infrastructure Equity workflow, wrote the business case, and led requirements, acceptance and launch with Data Science. Expected-answer test sets caught a mismatched retrieval module, which was replaced.',r:'About one day a week saved across 5 to 10 users; approach reused by Compliance.'},
+  {id:'fibo',tag:'Ontology · FIBO',t:'AI-ready metadata through ontology mapping',p:'Mapped the business glossary to the Financial Industry Business Ontology using Claude: full fit, partial fit, and gaps that need new concepts such as unfunded commitments.',r:'One machine-readable set of definitions for reporting, analytics and AI.'},
+  {id:'domains',big:1,tag:'Data governance',t:'Enterprise data capabilities across nine domains',p:'Data lead for nine domains across public markets, private markets and support functions, working with every Data Owner and steward on controls, critical data elements, quality and lineage. Assessed replacements for the on-prem Informatica suite, including Collibra and Ataccama.',r:'Every domain moved from Reactive to Stable or better on a DAMA-based assessment in two years.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const card=w=>`<article class="card${w.big?' big':''}"><span class="tag">${esc(w.tag)}</span><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><div class="result">${esc(w.r)}</div></article>`;
+const card=w=>`<article id="${w.id}" class="card${w.big?' big':''}"><span class="tag">${esc(w.tag)}</span><h3>${esc(w.t)}</h3><p>${esc(w.p)}</p><div class="result">${esc(w.r)}</div></article>`;
 document.getElementById('cards').innerHTML=delivery.map(card).join('');
 document.getElementById('cards2').innerHTML=work.map(card).join('');
 
