@@ -215,13 +215,15 @@ nav .wrap{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding:14px m
 /* learning + skills */
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .panel{padding:26px;border-radius:16px;background:var(--panel);border:1px solid var(--edge)}
-.panel h3{margin-bottom:14px}
+.panel h3{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(240,255,196,.28);font-size:clamp(21px,2vw,24px);font-weight:500;color:var(--glow)}
 .panel ul{margin:0;padding:0;list-style:none}
 .panel li{padding:9px 0;border-top:1px solid rgba(255,255,255,.07);color:var(--mute);font-size:15px}
 .panel li:first-child{border-top:0;padding-top:0}
 .panel li b{color:var(--ink);font-weight:500}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;white-space:nowrap}
+.pills span.long{white-space:normal;border-radius:14px}
+.pills span.now{background:rgba(240,255,196,.1);border-color:rgba(240,255,196,.45);color:var(--glow)}
 
 /* contact */
 .contact{position:relative;overflow:hidden;text-align:left;background:radial-gradient(60% 100% at 50% 118%,rgba(240,255,196,.3),rgba(240,255,196,.12) 38%,rgba(240,255,196,.03) 62%,transparent 80%),#08090a}
@@ -459,8 +461,9 @@ const A=2006,B=2027,pc=y=>((y-A)/(B-A)*100).toFixed(2)+'%',wd=(a,b)=>((b-a)/(B-A
 document.getElementById('ticks').innerHTML=[2006,2010,2014,2018,2022,2026].map(y=>`<span style="left:${pc(y)}">${y}</span>`).join('');
 document.getElementById('rows').innerHTML=jobs.map(j=>`<div class="row"><div><h3>${esc(j.f)}</h3><div class="r">${esc(j.r)}</div></div><div><div class="track"><div class="bar" style="left:${pc(j.s)};width:${wd(j.s,j.e)}"></div>${j.s2?`<div class="bar" style="left:${pc(j.s2)};width:${wd(j.s2,j.e2)}"></div>`:''}</div></div><div class="d"><span class="when">${esc(j.w)}</span> · ${esc(j.d)}</div></div>`).join('');
 
-const skills=['Requirements and traceability','Target operating models','Front-to-back implementation','Go-live gating','SIT and UAT oversight','Steering committee reporting','Vendor management','Agile and Waterfall','IBOR / ABOR','Fund administration','Client and regulatory reporting','Charles River','Bloomberg','ThinkFolio','Aladdin','Avaloq','FNZ','DealCloud','Markit EDM','Informatica Axon','Databricks','Unity Catalog','LLM assistants','FIBO ontology','SQL','Python','Power BI','Azure DevOps','JIRA'];
-document.getElementById('pills').innerHTML=skills.map(s=>`<span>${esc(s)}</span>`).join('');
+const skills=['Requirements and traceability','Target operating models','Front-to-back implementation','Data catalogue and governance tools (Informatica suite, Collibra, Ataccama)','Databricks','Unity Catalog','LLM assistants','FIBO ontology','SQL','Python','Azure DevOps','Go-live gating','SIT and UAT oversight','Steering committee reporting','Vendor management','Agile and Waterfall','IBOR / ABOR','Fund administration','Client and regulatory reporting','Charles River','Bloomberg','ThinkFolio','Aladdin','Avaloq','FNZ','DealCloud','Markit EDM','Power BI','JIRA'];
+const now=new Set(['Data catalogue and governance tools (Informatica suite, Collibra, Ataccama)','Databricks','Unity Catalog','LLM assistants','FIBO ontology','SQL','Python','Azure DevOps']);
+document.getElementById('pills').innerHTML=skills.map(s=>`<span class="${now.has(s)?'now':''}${s.length>40?' long':''}">${esc(s)}</span>`).join('');
 
 const map=document.getElementById('estate'),wires=document.getElementById('wires');
 const mk=(id,c)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker></defs>`;
