@@ -317,6 +317,21 @@ const btn=document.getElementById('copy'),msg=document.getElementById('copied');
 btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('raman.deenadhayalan@gmail.com');msg.textContent='Email address copied.'}catch(e){msg.textContent='Copy blocked here: the address is shown below.'}});
 }
 </script>
-<script data-goatcounter="https://ramandeenadhayalan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+{
+try{
+  if(new URLSearchParams(location.search).get('from')==='strategy')sessionStorage.setItem('fromStrategy','1');
+  if(sessionStorage.getItem('fromStrategy')==='1'){
+    const s=document.createElement('style');
+    s.textContent='.backds{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#d9f99d;color:#111;font:500 15px "Fira Sans",system-ui,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.55);white-space:nowrap}.backds:hover{background:#ecffbf}.backds:focus-visible{outline:2px solid #f0ffc4;outline-offset:3px}footer{padding-bottom:72px}';
+    document.head.appendChild(s);
+    const a=document.createElement('a');
+    a.className='backds';a.href='data-strategy.html';a.textContent='← Back to data strategy';
+    a.setAttribute('data-goatcounter-click','back-to-strategy');a.setAttribute('data-goatcounter-title','Back to data strategy');
+    document.body.appendChild(a);
+  }
+}catch(e){}
+}
+</script><script data-goatcounter="https://ramandeenadhayalan.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
